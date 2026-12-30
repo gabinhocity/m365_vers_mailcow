@@ -1,0 +1,9 @@
+# Adresses, cles et mots de passe
+derniere-lecture*.json
+cle-api.dat
+mots-de-passe*.csv
+retour-etat.json
+retour-termine-*.json
+secret-retour.txt
+journal.txt
+*.log

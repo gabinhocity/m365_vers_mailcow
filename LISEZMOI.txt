@@ -1,0 +1,35 @@
+﻿Secours-Messagerie
+Créé par gabinhocity, https://www.gabinhocity.eu/
+
+Copie la liste des boîtes, alias, boîtes partagées et listes de distribution de Microsoft 365 vers une messagerie de secours mailcow. Rien n'est modifié dans Microsoft 365, rien n'est supprimé dans mailcow.
+
+Avant de commencer
+- Un serveur mailcow (essayé avec la version 2026-12b) et une clé d'API en lecture et écriture.
+- Windows PowerShell 5.1 et le module Exchange : Install-Module ExchangeOnlineManagement -Scope CurrentUser
+- Un compte Microsoft 365 avec le rôle Lecteur général.
+- Le fichier reglages.psd1 rempli.
+
+Utilisation
+  .\Secours-Messagerie.ps1 Lire                       lit Microsoft 365, sans mailcow
+  .\Secours-Messagerie.ps1 Cle                        enregistre la clé d'API
+  .\Secours-Messagerie.ps1 Synchroniser -Simulation   montre ce qui serait créé
+  .\Secours-Messagerie.ps1 Synchroniser               crée ce qui manque
+  .\Secours-Messagerie.ps1 Activer                    ouvre les boîtes et écrit la feuille des mots de passe
+  .\Secours-Messagerie.ps1 Desactiver                 referme les boîtes
+
+À savoir
+- Les messages, agendas et mots de passe ne sont pas copiés.
+- cle-api.dat se relit seulement avec le même compte Windows, sur le même poste. Gardez la clé hors ligne.
+- La feuille des mots de passe est en clair. Imprimez-la puis supprimez le fichier.
+- Une liste réservée aux expéditeurs internes l'est aussi dans mailcow, après quelques minutes.
+
+Ramener les messages dans Microsoft 365 après la crise
+  .\Preparer-Retour.ps1 Autoriser -Application <ID d'application> -Objet <ID d'objet>   sur le poste, avec un administrateur Exchange
+  ./ramener-mails.sh --lister         sur le serveur mailcow, en root : boîtes et nombre de messages
+  ./ramener-mails.sh --simulation     vérifie les connexions sans rien copier
+  ./ramener-mails.sh                  copie dans le dossier « Courrier de secours » de chaque boîte
+  .\Preparer-Retour.ps1 Retirer      annule les droits donnés
+- Remplir retour.conf et mettre le secret dans /root/secret-retour.txt (droits 600).
+- ID d'objet : celui d'Applications d'entreprise, pas celui d'Inscriptions d'applications.
+- Corbeille, indésirables et brouillons ne sont pas copiés. Rien n'est supprimé.
+- Essayé vers un serveur IMAP de test, pas encore vers de vraies boîtes Exchange Online.
