@@ -32,4 +32,6 @@ Ramener les messages dans Microsoft 365 après la crise
 - Remplir retour.conf et mettre le secret dans /root/secret-retour.txt (droits 600).
 - ID d'objet : celui d'Applications d'entreprise, pas celui d'Inscriptions d'applications.
 - Corbeille, indésirables et brouillons ne sont pas copiés. Rien n'est supprimé.
-- Essayé vers un serveur IMAP de test, pas encore vers de vraies boîtes Exchange Online.
+- Si Exchange répond AADServicePrincipalNotFound, l'application vient d'être créée : attendez une minute et recommencez.
+- Les droits peuvent mettre une dizaine de minutes à s'appliquer. En attendant, ramener-mails.sh affiche ÉCHEC (code 162).
+- Essayé avec une vraie boîte Exchange Online.

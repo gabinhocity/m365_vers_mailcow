@@ -83,6 +83,11 @@ nano /root/secret-retour.txt
 
 Le script peut être relancé sans créer de doublons.
 
+Deux délais à connaître côté Microsoft :
+
+- `AADServicePrincipalNotFound` dans `Preparer-Retour.ps1` veut dire que l'application vient d'être créée. Attendez une minute et recommencez.
+- `ÉCHEC (code 162)` dans `ramener-mails.sh` veut dire que l'accès à la boîte n'est pas encore actif. Il a fallu 8 minutes dans notre essai.
+
 **L'application peut lire et modifier toutes les boîtes autorisées.** Une fois la copie vérifiée, lancez `.\Preparer-Retour.ps1 Retirer`, supprimez l'application dans Entra ID et effacez le secret du serveur.
 
 ## Ce qui a été testé
@@ -95,7 +100,7 @@ Essais du 30 décembre 2026 avec mailcow 2026-12b sur Debian 13.
 | Alias, boîtes partagées et listes de distribution | Réussi avec des données fictives, pas encore avec une vraie organisation |
 | Bascule du MX, réception et envoi | Réussi dans un réseau isolé, avec un domaine fictif |
 | Retour des messages vers un serveur IMAP de test | Réussi, second passage sans doublon |
-| Retour des messages vers de vraies boîtes Exchange Online | Pas encore essayé |
+| Retour des messages vers Exchange Online | Réussi sur une vraie boîte : 5 messages sur 5, second passage sans doublon, puis retrait des accès. Pas encore essayé sur beaucoup de boîtes |
 | Tâche planifiée avec certificat, compte Lecteur général seul | Pas encore essayé |
 
 Faites un essai complet avec un domaine de test avant d'en dépendre.

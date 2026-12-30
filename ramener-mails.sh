@@ -84,7 +84,8 @@ for b in "${BOITES[@]}"; do
   c=$?; { echo "===== $b"; echo "$s"; } >> "$JOURNAL"
   copies=$(sed -n 's/^Messages transferred *: *//p' <<<"$s" | awk '{print $1}')
   if [ $c = 0 ]; then ok=$((ok+1)); [ $MODE = simulation ] && echo "connexion réussie, au plus $n à copier" || echo "${copies:-?} copié(s)"
-  else ko=$((ko+1)); echo "ÉCHEC (code $c), voir le journal"; fi
+  else ko=$((ko+1)); echo "ÉCHEC (code $c), voir le journal"
+    [ $c = 162 ] && echo "    Microsoft refuse l'accès à la boîte. Si vous venez de lancer Preparer-Retour.ps1, attendez une dizaine de minutes et recommencez."; fi
 done
 echo "Terminé : $ok boîte(s) traitée(s), $vides vide(s), $ko en échec. Journal : $JOURNAL"
 [ $ko = 0 ]
