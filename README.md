@@ -8,7 +8,7 @@ Scripts pour préparer une messagerie de secours [mailcow](https://mailcow.email
 
 > Version 0.2, encore en essai. Voir [ce qui a été testé](#ce-qui-a-été-testé) avant de compter dessus.
 
-**Tutoriel complet :** [NIS 2 : préparer une messagerie de secours si Microsoft 365 est en panne ou piraté](https://www.gabinhocity.eu/messagerie-secours-microsoft-365-mailcow/) (en ligne à partir du 14 janvier 2027).
+**Tutoriel complet :** [NIS 2 : préparer une messagerie de secours si Microsoft 365 est en panne ou piraté](https://www.gabinhocity.eu/messagerie-secours-microsoft-365-mailcow/) (en ligne à partir du 1er février 2027).
 
 ## Contenu
 
